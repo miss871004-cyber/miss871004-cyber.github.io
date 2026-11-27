@@ -285,8 +285,8 @@
       const lbl = document.createElement("div");
       lbl.className = "zone-label";
       lbl.innerHTML = `${esc(z.name)}<small>${esc(z.sub || "")}</small>`;
-      lbl.style.cssText = "top:auto;bottom:5%;";
-      d.appendChild(lbl);
+      lbl.style.cssText = "left:" + z.x + "%;top:93.6%;";
+      zonesEl.appendChild(lbl);
       d.addEventListener("click", (e) => { e.stopPropagation(); onZoneClick(z.id); });
       d.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onZoneClick(z.id); }
