@@ -323,17 +323,27 @@
     };
   }
 
-  /* 처음 설 때는 빈 자리부터 차례로 */
-  function slotFor(a) {
-    const z = zoneById(a.zone || "hall");
+  /* 구역 안에서 가장 한산한 자리를 이 피클의 자리로 정한다 (겹침 방지) */
+  const SLOT_SHIFT = [0, -4.2, 4.2, -8.4, 8.4, -12.6, 12.6];
+  function assignSlot(c, zoneId) {
+    const z = zoneById(zoneId || "hall");
     const list = zoneSlots(z);
-    let used = 0;
-    chars.forEach((c) => {
-      const other = agentOf(c.id);
-      if (other && (other.zone || "hall") === z.id) used++;
+    const occ = list.map(() => 0);
+    chars.forEach((o) => {
+      if (o === c) return;
+      const a = agentOf(o.id);
+      if (!a || (a.zone || "hall") !== z.id) return;
+      if (o.slotIndex != null && occ[o.slotIndex] !== undefined) occ[o.slotIndex]++;
     });
-    const s = list[used % list.length];
-    return { x: clamp(s[0] / 100, 0.04, 0.96), y: clamp(s[1] / 100, 0.42, 0.965) };
+    let idx = 0;
+    for (let i = 1; i < occ.length; i++) if (occ[i] < occ[idx]) idx = i;
+    c.slotIndex = idx;
+    c.slotX = list[idx][0] + SLOT_SHIFT[Math.min(occ[idx], SLOT_SHIFT.length - 1)];
+    c.slotY = list[idx][1];
+    return {
+      x: clamp(c.slotX / 100, 0.04, 0.96),
+      y: clamp(c.slotY / 100, 0.42, 0.965)
+    };
   }
 
   function createChar(a) {
@@ -349,13 +359,14 @@
       '<div class="name"></div><div class="bubble"></div>';
     charsEl.appendChild(el);
 
-    const p = slotFor(a);
     const c = {
       id: a.id, el,
-      nx: p.x, ny: p.y, tnx: null, tny: null,
+      nx: 0.5, ny: 0.8, tnx: null, tny: null, slotIndex: null, slotX: 50, slotY: 80,
       speed: 0.085, nextWander: nowMs() + 2500 + Math.random() * 4000
     };
     chars.set(a.id, c);
+    const p = assignSlot(c, a.zone || "hall");
+    c.nx = p.x; c.ny = p.y;
     applyMeta(c);
     renderPos(c);
 
@@ -403,9 +414,11 @@
   }
 
   function wander(c) {
-    const a = agentOf(c.id);
-    const p = pointInZone((a && a.zone) || "hall", 0.7, c.id);
-    walkTo(c, p.x, p.y, 0.05);
+    const jx = (Math.random() - 0.5) * 3.4;
+    const jy = (Math.random() - 0.5) * 1.8;
+    walkTo(c,
+      clamp((c.slotX + jx) / 100, 0.04, 0.96),
+      clamp((c.slotY + jy) / 100, 0.42, 0.965), 0.045);
     c.nextWander = nowMs() + 5000 + Math.random() * 7000;
   }
 
@@ -486,9 +499,9 @@
     const a = agentOf(state.selected);
     const c = chars.get(state.selected);
     if (!a || !c) return;
-    const p = pointInZone(zoneId, 0.7);
-    walkTo(c, p.x, p.y, 0.1);
     a.zone = zoneId;
+    const p = assignSlot(c, zoneId);
+    walkTo(c, p.x, p.y, 0.1);
     a.status = (z.activities && z.activities[Math.floor(Math.random() * z.activities.length)]) || (z.name + "에서 일하는 중");
     saveAgent(a);
     showBubble(c, `<b>${esc(a.name)}</b><br>${esc(z.name)}으로 걸어갑니다`, 3600);
@@ -497,16 +510,16 @@
   }
 
   function gatherAll() {
-    const z = zoneById("hall");
-    Object.keys(state.agents).forEach((id, i) => {
+    Object.keys(state.agents).forEach((id) => {
+      const a = agentOf(id);
+      if (a) { a.zone = "hall"; a.status = "회의실에 모였습니다"; saveAgent(a); }
+    });
+    Object.keys(state.agents).forEach((id) => {
       const c = chars.get(id);
       const a = agentOf(id);
       if (!c || !a) return;
-      const p = pointInZone("hall", 0.4, id);
+      const p = assignSlot(c, "hall");
       walkTo(c, p.x, p.y, 0.11);
-      a.zone = "hall";
-      a.status = "회의실에 모였습니다";
-      saveAgent(a);
       showBubble(c, `<b>${esc(a.name)}</b><br>대회의실로 모입니다`, 3000);
     });
     toast("성의 종을 울렸습니다 · 모두 대회의실로 모입니다");
@@ -817,9 +830,9 @@
       renderPos(c);
       showBubble(c, `<b>${esc(a.name)}</b><br>성문을 지나 들어옵니다`, 4200);
       setTimeout(() => {
-        const p = pointInZone("hall", 0.6);
-        walkTo(c, p.x, p.y, 0.09);
         a.zone = "hall"; a.status = "대회의실에서 인사드립니다";
+        const p = assignSlot(c, "hall");
+        walkTo(c, p.x, p.y, 0.09);
         saveAgent(a);
         setTimeout(() => speakAsAgent(a.id, `${CFG.user.name || "주인님"}, 부르시면 언제든 달려가겠습니다.`), 2600);
       }, 900);

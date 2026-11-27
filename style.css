@@ -413,7 +413,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
 .pickle:nth-child(3n) .eye{animation-delay:-3.3s}
 .pickle .name{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:1px;
   font-size:clamp(9px,1.02cqw,12px);color:#efe4cb;white-space:nowrap;letter-spacing:.03em;
-  background:rgba(9,7,16,.6);border:1px solid rgba(232,200,119,.16);border-radius:99px;padding:.1em .5em}
+  background:rgba(9,7,16,.66);border:1px solid rgba(232,200,119,.18);border-radius:99px;padding:.1em .5em;
+  opacity:0;transition:opacity .18s ease}
+.pickle:hover .name,.pickle.selected .name,.pickle.show-bubble .name{opacity:1}
 .pickle:hover{filter:brightness(1.12)}
 .pickle.walking .body{animation:stepBob .52s ease-in-out infinite}
 .pickle.selected .body::after{content:"";position:absolute;inset:-8%;border-radius:50%;
@@ -624,7 +626,6 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
   .pickle .glyph{font-size:10cqw}
   .pickle .eye{width:1.55cqw;height:1.85cqw}
   .pickle .eyes{gap:1.25cqw}
-  .pickle .name{display:none}
   .pickle .bubble{max-width:34cqw;font-size:11px}
   .zone-label{font-size:10px;padding:2px 7px}
 }
