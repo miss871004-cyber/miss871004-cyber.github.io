@@ -130,16 +130,19 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
   background:
     radial-gradient(90% 70% at 50% 8%, rgba(110,96,180,.34), transparent 62%),
     radial-gradient(60% 50% at 50% 100%, rgba(60,40,100,.35), transparent 70%),
-    linear-gradient(180deg,#0a0817 0%, #171231 38%, #201843 54%, #120e24 100%);
+    linear-gradient(180deg,#0c0a1c 0%, #1a1538 38%, #261c4e 56%, #150f29 100%);
 }
+.wall .cornice{position:absolute;left:0;right:0;top:3.4%;height:1.6%;
+  background:linear-gradient(180deg,#3a3160 0%,#241d42 40%,#0f0b1f 100%);
+  border-top:1px solid rgba(210,200,255,.14);
+  box-shadow:0 6px 16px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06)}
 .wall::before{
   content:"";position:absolute;inset:0;
-  background-image:
-    repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 4.4cqw),
-    repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 8.8cqw);
-  -webkit-mask-image:linear-gradient(180deg,#000 10%, rgba(0,0,0,.35) 70%, transparent 100%);
-  mask-image:linear-gradient(180deg,#000 10%, rgba(0,0,0,.35) 70%, transparent 100%);
-  opacity:.75;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Cg fill='none' stroke='%23cdc6ff' stroke-opacity='.11' stroke-width='1.2'%3E%3Cpath d='M0 40h160M0 80h160M80 0v40M40 40v40M120 40v40'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:11.5cqw 5.75cqw;
+  -webkit-mask-image:linear-gradient(180deg,#000 8%, rgba(0,0,0,.55) 62%, rgba(0,0,0,.15) 100%);
+  mask-image:linear-gradient(180deg,#000 8%, rgba(0,0,0,.55) 62%, rgba(0,0,0,.15) 100%);
+  opacity:.85;
 }
 .wall::after{
   content:"";position:absolute;inset:0;pointer-events:none;
