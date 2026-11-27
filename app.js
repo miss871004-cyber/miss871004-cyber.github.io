@@ -285,7 +285,7 @@
       const lbl = document.createElement("div");
       lbl.className = "zone-label";
       lbl.innerHTML = `${esc(z.name)}<small>${esc(z.sub || "")}</small>`;
-      lbl.style.cssText = "left:" + z.x + "%;top:93.6%;";
+      lbl.style.cssText = "left:" + z.x + "%;top:96.4%;";
       zonesEl.appendChild(lbl);
       d.addEventListener("click", (e) => { e.stopPropagation(); onZoneClick(z.id); });
       d.addEventListener("keydown", (e) => {
@@ -299,15 +299,27 @@
     return z && z.slots && z.slots.length ? z.slots : [[z.x, z.y]];
   }
 
-  /* 구역의 자리 하나를 고른다. spread 는 흔들림 정도(0~1) */
-  function pointInZone(zId, spread) {
+  /* 구역 안에서 가장 붐비지 않은 자리를 고른다. spread 는 흔들림 정도(0~1) */
+  function pointInZone(zId, spread, exceptId) {
     const z = zoneById(zId);
     const list = zoneSlots(z);
-    const s = list[Math.floor(Math.random() * list.length)];
+    let best = list[0], bestScore = -1;
+    list.forEach((s) => {
+      let nearest = 99;
+      chars.forEach((c) => {
+        if (c.id === exceptId) return;
+        const a = agentOf(c.id);
+        if (!a || (a.zone || "hall") !== z.id) return;
+        const d = Math.hypot(c.nx * 100 - s[0], (c.ny * 100 - s[1]) * 1.7);
+        if (d < nearest) nearest = d;
+      });
+      const score = nearest + Math.random() * 8;
+      if (score > bestScore) { bestScore = score; best = s; }
+    });
     const j = spread == null ? 0.8 : spread;
     return {
-      x: clamp((s[0] + (Math.random() - 0.5) * 5 * j) / 100, 0.04, 0.96),
-      y: clamp((s[1] + (Math.random() - 0.5) * 2.6 * j) / 100, 0.42, 0.965)
+      x: clamp((best[0] + (Math.random() - 0.5) * 4.4 * j) / 100, 0.04, 0.96),
+      y: clamp((best[1] + (Math.random() - 0.5) * 2.4 * j) / 100, 0.42, 0.965)
     };
   }
 
@@ -392,7 +404,7 @@
 
   function wander(c) {
     const a = agentOf(c.id);
-    const p = pointInZone((a && a.zone) || "hall", 0.7);
+    const p = pointInZone((a && a.zone) || "hall", 0.7, c.id);
     walkTo(c, p.x, p.y, 0.05);
     c.nextWander = nowMs() + 5000 + Math.random() * 7000;
   }
@@ -490,7 +502,7 @@
       const c = chars.get(id);
       const a = agentOf(id);
       if (!c || !a) return;
-      const p = pointInZone("hall", 0.4);
+      const p = pointInZone("hall", 0.4, id);
       walkTo(c, p.x, p.y, 0.11);
       a.zone = "hall";
       a.status = "회의실에 모였습니다";
