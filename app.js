@@ -60,6 +60,16 @@
     String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const zoneById = (id) => ZONES.find((z) => z.id === id) || ZONES[0];
   const agentOf = (id) => state.agents[id] || null;
+  /* 받침에 맞는 조사 (…로 / …으로) */
+  function josaRo(word) {
+    const t = String(word || "").trim();
+    if (!t) return "로";
+    const c = t.charCodeAt(t.length - 1);
+    if (c < 0xac00 || c > 0xd7a3) return "로";
+    const jong = (c - 0xac00) % 28;
+    return jong === 0 || jong === 8 ? "로" : "으로";
+  }
+
   const fmtTime = (ts) =>
     new Date(ts || Date.now()).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false });
 
@@ -504,7 +514,7 @@
     walkTo(c, p.x, p.y, 0.1);
     a.status = (z.activities && z.activities[Math.floor(Math.random() * z.activities.length)]) || (z.name + "에서 일하는 중");
     saveAgent(a);
-    showBubble(c, `<b>${esc(a.name)}</b><br>${esc(z.name)}으로 걸어갑니다`, 3600);
+    showBubble(c, `<b>${esc(a.name)}</b><br>${esc(z.name)}${josaRo(z.name)} 걸어갑니다`, 3600);
     setTimeout(() => { const cc = chars.get(a.id); if (cc) showBubble(cc, statusHTML(agentOf(a.id) || a), 5000); }, 1500);
     clearSelection();
   }
