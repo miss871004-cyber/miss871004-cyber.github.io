@@ -243,11 +243,13 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
   background:linear-gradient(180deg,#4a3020,#1d1008);box-shadow:0 2px 5px rgba(0,0,0,.7)}
 .hearth-logs span:first-child{bottom:0;transform:rotate(-4deg)}
 .hearth-logs span:last-child{bottom:22%;transform:rotate(5deg);left:12%;right:12%}
-.hearth-fire{position:absolute;left:50%;bottom:8%;width:56%;height:56%;transform:translateX(-50%)}
-.hearth-fire i{position:absolute;bottom:0;left:50%;width:62%;height:92%;transform:translateX(-50%);
-  border-radius:52% 52% 38% 38%/64% 64% 36% 36%;
-  background:radial-gradient(ellipse at 50% 92%, #fffdf0 0%, #ffe1a0 18%, #ffbf5c 40%, #ff7a2e 66%, rgba(214,60,10,.25) 88%, transparent 100%);
-  animation:fireDance 1.7s ease-in-out infinite;opacity:.92;mix-blend-mode:screen}
+.hearth-arch::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;border-radius:50% 50% 0 0/40% 40% 0 0;
+  background:radial-gradient(ellipse at 50% 100%, rgba(255,170,80,.5), rgba(255,120,40,.16) 46%, transparent 74%);filter:blur(3px)}
+.hearth-fire{position:absolute;left:50%;bottom:9%;width:44%;height:32%;transform:translateX(-50%)}
+.hearth-fire i{position:absolute;bottom:0;left:50%;width:54%;height:94%;transform:translateX(-50%);
+  clip-path:polygon(50% 0%,60% 24%,55% 40%,72% 16%,74% 42%,90% 58%,84% 80%,66% 96%,50% 100%,34% 96%,16% 80%,10% 58%,26% 42%,28% 16%,45% 40%,40% 24%);
+  background:linear-gradient(180deg, #fff4cf 0%, #ffd07a 30%, #ff9a44 62%, #e2531a 88%, rgba(180,50,10,.6) 100%);
+  animation:fireDance 1.7s ease-in-out infinite;opacity:.95;mix-blend-mode:screen}
 .hearth-fire i:nth-child(2){width:40%;height:66%;left:32%;animation-duration:1.2s;animation-delay:-.5s}
 .hearth-fire i:nth-child(3){width:36%;height:58%;left:68%;animation-duration:1.45s;animation-delay:-.9s}
 .hearth-ember{position:absolute;left:6%;right:6%;bottom:-6%;height:26%;border-radius:50%;
