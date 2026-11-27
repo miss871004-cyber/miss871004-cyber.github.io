@@ -862,6 +862,16 @@
 
   /* 드래그 앤 드롭 */
   let dragId = null;
+  /* 버튼을 누를 때는 카드 드래그가 끼어들지 않게 */
+  columnsEl.addEventListener("mousedown", (e) => {
+    const card = e.target.closest(".task");
+    if (!card) return;
+    card.draggable = !e.target.closest(".acts");
+  });
+  columnsEl.addEventListener("mouseup", (e) => {
+    const card = e.target.closest(".task");
+    if (card) card.draggable = true;
+  });
   columnsEl.addEventListener("dragstart", (e) => {
     const card = e.target.closest(".task");
     if (!card) return;
