@@ -47,18 +47,21 @@
       <div class="map" id="map">
         <!-- ── 벽 ─────────────────────────────────────────── -->
         <div class="wall" aria-hidden="true">
-          <div class="window" style="left:14%"><div class="glass"><span class="moon"></span><span class="star s1"></span><span class="star s2"></span><span class="star s3"></span><span class="star s4"></span></div><div class="window-frame"></div></div>
-          <div class="window" style="left:33%"><div class="glass"><span class="star s2"></span><span class="star s5"></span><span class="star s3"></span></div><div class="window-frame"></div></div>
-          <div class="window" style="left:67%"><div class="glass"><span class="star s1"></span><span class="star s4"></span><span class="star s6"></span></div><div class="window-frame"></div></div>
-          <div class="window" style="left:86%"><div class="glass"><span class="moon small"></span><span class="star s3"></span><span class="star s5"></span></div><div class="window-frame"></div></div>
+          <div class="window" style="left:12%"><div class="glass"><span class="moon"></span><span class="star s1"></span><span class="star s2"></span><span class="star s3"></span><span class="star s4"></span></div><div class="window-frame"></div></div>
+          <div class="window" style="left:38%"><div class="glass"><span class="star s2"></span><span class="star s5"></span><span class="star s3"></span></div><div class="window-frame"></div></div>
+          <div class="window" style="left:62%"><div class="glass"><span class="star s1"></span><span class="star s4"></span><span class="star s6"></span></div><div class="window-frame"></div></div>
+          <div class="window" style="left:88%"><div class="glass"><span class="moon small"></span><span class="star s3"></span><span class="star s5"></span></div><div class="window-frame"></div></div>
 
-          <div class="beam" style="left:8%; --skew:-10deg"><i></i></div>
-          <div class="beam" style="left:28%; --skew:-6deg"><i></i></div>
-          <div class="beam" style="left:62%; --skew:6deg"><i></i></div>
-          <div class="beam" style="left:80%; --skew:10deg"><i></i></div>
+          <div class="pilaster" style="left:25%"></div>
+          <div class="pilaster" style="left:75%"></div>
 
-          <div class="sconce" style="left:42%"><span class="flame"></span></div>
-          <div class="sconce" style="left:58%"><span class="flame"></span></div>
+          <div class="beam" style="left:5%; --skew:-11deg"><i></i></div>
+          <div class="beam" style="left:30%; --skew:-7deg"><i></i></div>
+          <div class="beam" style="left:54%; --skew:7deg"><i></i></div>
+          <div class="beam" style="left:79%; --skew:11deg"><i></i></div>
+
+          <div class="sconce" style="left:25%"><span class="flame"></span></div>
+          <div class="sconce" style="left:75%"><span class="flame"></span></div>
 
           <div class="chandelier">
             <svg viewBox="0 0 220 300" preserveAspectRatio="xMidYMin meet">
@@ -103,6 +106,7 @@
         </div>
 
         <!-- ── 바닥 ────────────────────────────────────────── -->
+        <div class="baseboard" aria-hidden="true"></div>
         <div class="floor" aria-hidden="true">
           <div class="planks"></div>
           <div class="floor-glow" style="left:17%"></div>
@@ -116,13 +120,14 @@
         <div class="rug rug-lounge" aria-hidden="true"></div>
 
         <div class="shelf" style="left:2.2%" aria-hidden="true"><div class="books" data-books="1"></div></div>
-        <div class="shelf" style="left:12.4%; top:42%" aria-hidden="true"><div class="books" data-books="2"></div></div>
+        <div class="shelf" style="left:13.4%; top:42%" aria-hidden="true"><div class="books" data-books="2"></div></div>
         <div class="desk" aria-hidden="true">
           <div class="desk-top"></div>
           <div class="desk-lamp"><span class="flame"></span></div>
           <div class="papers"></div>
         </div>
         <div class="table" aria-hidden="true">
+          <div class="table-glow"></div>
           <div class="table-top"></div>
           <div class="table-runner"></div>
           <div class="table-candles">
@@ -131,8 +136,6 @@
             <span class="tc" style="left:74%"><i class="flame"></i></span>
           </div>
           <div class="table-scroll"></div>
-          <div class="chair c1"></div><div class="chair c2"></div><div class="chair c3"></div>
-          <div class="chair c4"></div><div class="chair c5"></div><div class="chair c6"></div>
         </div>
         <div class="brazier" aria-hidden="true">
           <div class="ember"></div>
@@ -142,7 +145,6 @@
         </div>
         <div class="armchair ac1" aria-hidden="true"></div>
         <div class="armchair ac2" aria-hidden="true"></div>
-        <div class="foyer-ring" aria-hidden="true"><i></i></div>
 
         <div class="fog f1" aria-hidden="true"></div>
         <div class="fog f2" aria-hidden="true"></div>
@@ -241,7 +243,7 @@
       <button class="x" type="button" data-close aria-label="닫기">✕</button>
     </div>
     <div class="modal-body">
-      <p class="lead">몸통이 될 한글 자음과 색을 고르면, 성문 현관으로 들어와 대회의실로 걸어갑니다.</p>
+      <p class="lead">몸통이 될 한글 자음과 색을 고르면, 성 아래에서 걸어 올라와 대회의실로 향합니다.</p>
       <div class="join-preview"><div class="pickle-preview" id="joinPreview"></div></div>
       <label class="field"><span>이름</span><input id="joinName" maxlength="12" placeholder="예: 데스" /></label>
       <div class="field">

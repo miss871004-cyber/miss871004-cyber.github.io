@@ -17,16 +17,17 @@ window.PICKLE_CONFIG = {
   /* 비서실 주인 */
   user: { id: "owner", name: "구명회" },
 
-  /* 구역 — x, y 는 지도 안에서 캐릭터가 서는 중심 위치(%), rx, ry 는 배회 반경(%) */
+  /* 구역 — x, y 는 지도 안에서 캐릭터가 서는 중심 위치(%), slots 는 서는 자리들 */
   zones: [
-    { id: "library", name: "마법 서재", sub: "작업실", x: 17, y: 74, rx: 9, ry: 8,
+    { id: "library", name: "마법 서재", sub: "작업실", x: 17, y: 85,
+      slots: [[7.5, 84], [17, 88.5], [26, 84]],
       activities: ["서고 정리 중", "고서를 뒤적이는 중", "양피지에 기록 중"] },
-    { id: "hall", name: "대회의실", sub: "원탁 회의", x: 50, y: 72, rx: 10, ry: 7,
+    { id: "hall", name: "대회의실", sub: "원탁 회의", x: 50, y: 85,
+      slots: [[40, 84], [50, 88.5], [60, 84], [50, 80]],
       activities: ["회의 안건 준비 중", "자료를 펼쳐 보는 중", "보고를 기다리는 중"] },
-    { id: "lounge", name: "촛불 라운지", sub: "휴게실", x: 83, y: 75, rx: 9, ry: 7,
-      activities: ["촛불을 손보는 중", "따뜻한 차를 우리는 중", "창밖 달을 보는 중"] },
-    { id: "foyer", name: "성문 현관", sub: "입장", x: 50, y: 92, rx: 8, ry: 3,
-      activities: ["막 도착했습니다", "성문을 두드리는 중"] }
+    { id: "lounge", name: "촛불 라운지", sub: "휴게실", x: 83, y: 85,
+      slots: [[75.5, 84], [83, 88.5], [90.5, 84]],
+      activities: ["촛불을 손보는 중", "따뜻한 차를 우리는 중", "창밖 달을 보는 중"] }
   ],
 
   /* 기본 피클 — 처음 열었을 때 성에 있는 식구들 */
@@ -40,7 +41,9 @@ window.PICKLE_CONFIG = {
     { id: "byeol",   name: "별이",  glyph: "ㅂ", color: "#ff9ecd", role: "손님맞이", zone: "lounge",
       status: "촛불을 하나씩 켜는 중" },
     { id: "chorong", name: "초롱",  glyph: "ㅊ", color: "#9ad8ff", role: "조사 담당", zone: "library",
-      status: "옛 장부를 대조하는 중" }
+      status: "옛 장부를 대조하는 중" },
+    { id: "tokki",   name: "토끼",  glyph: "ㅌ", color: "#ffb37a", role: "심부름 담당", zone: "lounge",
+      status: "성 안을 뛰어다니는 중" }
   ],
 
   /* 보드 기본 업무 */

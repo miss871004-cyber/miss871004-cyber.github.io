@@ -18,10 +18,9 @@
 
   /* 구역 클릭 영역(%) — 지도 그림에 맞춰 둔 값 */
   const ZONE_BOUNDS = {
-    library: { l: 1.2, t: 38, w: 32.5, h: 60 },
-    hall:    { l: 34.5, t: 40, w: 31, h: 46 },
-    lounge:  { l: 66.5, t: 38, w: 32.5, h: 60 },
-    foyer:   { l: 36.5, t: 84, w: 27, h: 15 }
+    library: { l: 0.8, t: 38, w: 32.8, h: 54 },
+    hall:    { l: 34.0, t: 40, w: 32.0, h: 50 },
+    lounge:  { l: 66.4, t: 38, w: 32.8, h: 54 }
   };
 
   /* ── DOM ─────────────────────────────────────────────────── */
@@ -286,8 +285,7 @@
       const lbl = document.createElement("div");
       lbl.className = "zone-label";
       lbl.innerHTML = `${esc(z.name)}<small>${esc(z.sub || "")}</small>`;
-      if (z.id === "foyer") lbl.style.cssText = "bottom:auto;top:1%;";
-      else lbl.style.cssText = "bottom:6%;";
+      lbl.style.cssText = "top:auto;bottom:5%;";
       d.appendChild(lbl);
       d.addEventListener("click", (e) => { e.stopPropagation(); onZoneClick(z.id); });
       d.addEventListener("keydown", (e) => {
@@ -297,15 +295,33 @@
     });
   }
 
+  function zoneSlots(z) {
+    return z && z.slots && z.slots.length ? z.slots : [[z.x, z.y]];
+  }
+
+  /* 구역의 자리 하나를 고른다. spread 는 흔들림 정도(0~1) */
   function pointInZone(zId, spread) {
     const z = zoneById(zId);
-    const s = spread == null ? 0.82 : spread;
-    const a = Math.random() * Math.PI * 2;
-    const r = Math.sqrt(Math.random());
+    const list = zoneSlots(z);
+    const s = list[Math.floor(Math.random() * list.length)];
+    const j = spread == null ? 0.8 : spread;
     return {
-      x: clamp((z.x + Math.cos(a) * r * s * (z.rx || 8)) / 100, 0.04, 0.96),
-      y: clamp((z.y + Math.sin(a) * r * s * (z.ry || 6)) / 100, 0.42, 0.965)
+      x: clamp((s[0] + (Math.random() - 0.5) * 5 * j) / 100, 0.04, 0.96),
+      y: clamp((s[1] + (Math.random() - 0.5) * 2.6 * j) / 100, 0.42, 0.965)
     };
+  }
+
+  /* 처음 설 때는 빈 자리부터 차례로 */
+  function slotFor(a) {
+    const z = zoneById(a.zone || "hall");
+    const list = zoneSlots(z);
+    let used = 0;
+    chars.forEach((c) => {
+      const other = agentOf(c.id);
+      if (other && (other.zone || "hall") === z.id) used++;
+    });
+    const s = list[used % list.length];
+    return { x: clamp(s[0] / 100, 0.04, 0.96), y: clamp(s[1] / 100, 0.42, 0.965) };
   }
 
   function createChar(a) {
@@ -321,7 +337,7 @@
       '<div class="name"></div><div class="bubble"></div>';
     charsEl.appendChild(el);
 
-    const p = pointInZone(a.zone || "hall", 0.9);
+    const p = slotFor(a);
     const c = {
       id: a.id, el,
       nx: p.x, ny: p.y, tnx: null, tny: null,
@@ -345,6 +361,7 @@
     const nm = c.el.querySelector(".name");
     g.textContent = a.glyph || "ㅇ";
     g.style.color = a.color || "#f6c945";
+    c.el.style.setProperty("--pc", a.color || "#f6c945");
     nm.textContent = a.name || "피클";
     c.el.setAttribute("aria-label", (a.name || "피클") + " — " + (a.role || "") + ". 상태 보기");
   }
@@ -375,7 +392,7 @@
 
   function wander(c) {
     const a = agentOf(c.id);
-    const p = pointInZone((a && a.zone) || "hall", 0.9);
+    const p = pointInZone((a && a.zone) || "hall", 0.7);
     walkTo(c, p.x, p.y, 0.05);
     c.nextWander = nowMs() + 5000 + Math.random() * 7000;
   }
@@ -473,8 +490,8 @@
       const c = chars.get(id);
       const a = agentOf(id);
       if (!c || !a) return;
-      const ang = (i / Math.max(1, Object.keys(state.agents).length)) * Math.PI * 2;
-      walkTo(c, clamp((z.x + Math.cos(ang) * 9) / 100, 0.05, 0.95), clamp((z.y + Math.sin(ang) * 5) / 100, 0.45, 0.9), 0.11);
+      const p = pointInZone("hall", 0.4);
+      walkTo(c, p.x, p.y, 0.11);
       a.zone = "hall";
       a.status = "회의실에 모였습니다";
       saveAgent(a);
@@ -772,7 +789,7 @@
     }
     const a = {
       id: uid("a"), name: name, glyph: joinState.glyph, color: joinState.color,
-      role: role || "새로 합류한 피클", zone: "foyer", status: "막 도착했습니다"
+      role: role || "새로 합류한 피클", zone: "hall", status: "막 도착했습니다"
     };
     state.agents[a.id] = a;
     saveLocal();
@@ -784,7 +801,7 @@
     renderLegend();
     const c = chars.get(a.id);
     if (c) {
-      c.nx = 0.5; c.ny = 0.96;
+      c.nx = 0.5; c.ny = 0.985;
       renderPos(c);
       showBubble(c, `<b>${esc(a.name)}</b><br>성문을 지나 들어옵니다`, 4200);
       setTimeout(() => {

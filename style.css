@@ -147,7 +147,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
 }
 
 /* 아치형 창 */
-.window{position:absolute;top:5%;width:11.6%;height:30%;transform:translateX(-50%)}
+.window{position:absolute;top:6.5%;width:12.2%;height:29%;transform:translateX(-50%)}
 .glass{
   position:absolute;inset:0;overflow:hidden;
   border-radius:52% 52% 4px 4px / 44% 44% 2% 2%;
@@ -184,6 +184,23 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
 .star.s5{left:18%;top:52%;animation-delay:-3s}
 .star.s6{left:58%;top:70%;animation-delay:-2s}
 
+/* 벽 기둥 */
+.pilaster{
+  position:absolute;top:7%;width:2.6%;height:55%;transform:translateX(-50%);
+  background:linear-gradient(90deg,#1a1530 0%,#2a2348 28%,#3a3159 50%,#241e3e 74%,#120f24 100%);
+  box-shadow:0 0 22px rgba(0,0,0,.8), inset 0 0 0 1px rgba(190,180,240,.09);
+}
+.pilaster::before{
+  content:"";position:absolute;left:-28%;right:-28%;top:-1.5%;height:3.2%;
+  background:linear-gradient(180deg,#3d3460,#1d1733);border-radius:2px 2px 0 0;
+  box-shadow:0 2px 6px rgba(0,0,0,.7), inset 0 1px 0 rgba(210,200,255,.16);
+}
+.pilaster::after{
+  content:"";position:absolute;left:-22%;right:-22%;bottom:-.6%;height:2.4%;
+  background:linear-gradient(180deg,#2e2750,#151027);border-radius:1px;
+  box-shadow:0 3px 8px rgba(0,0,0,.7);
+}
+
 /* 달빛 기둥 */
 .beam{
   position:absolute;top:6%;width:7%;height:62%;transform:skewX(var(--skew,0deg));
@@ -193,7 +210,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
 .beam i{position:absolute;inset:0 34%;background:linear-gradient(180deg, rgba(210,225,255,.35), transparent 75%);filter:blur(4px);opacity:.8}
 
 /* 벽 촛대 */
-.sconce{position:absolute;top:31%;width:1.1%;height:2.2%;transform:translateX(-50%);pointer-events:none}
+.sconce{position:absolute;top:30%;width:1.25%;height:2.6%;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 0 14px rgba(255,170,80,.55))}
 .sconce::before{content:"";position:absolute;left:-260%;top:60%;width:620%;height:46%;border-radius:0 0 40% 40%;
   background:linear-gradient(180deg,#6d5a34,#3a3020);box-shadow:0 3px 8px rgba(0,0,0,.6)}
 .sconce .flame{position:absolute;left:50%;top:-40%;width:80%;height:90%;transform:translateX(-50%);
@@ -201,22 +218,32 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
   filter:blur(.6px);animation:flicker 1.4s ease-in-out infinite;box-shadow:0 0 18px 8px rgba(255,170,80,.35)}
 
 /* 샹들리에 */
-.chandelier{position:absolute;left:50%;top:-3%;width:17%;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 8px 16px rgba(0,0,0,.7))}
+.chandelier{position:absolute;left:50%;top:-3.5%;width:16%;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 8px 16px rgba(0,0,0,.7))}
 .chandelier svg{width:100%;height:auto;display:block}
 .chandelier .flame{transform-box:fill-box;transform-origin:50% 90%;animation:flicker 1.5s ease-in-out infinite}
 
 /* 바닥 */
-.floor{position:absolute;left:0;right:0;top:62%;bottom:0;background:linear-gradient(180deg,#2a1e18 0%,#1d1512 38%,#100b0a 100%)}
+.floor{position:absolute;left:0;right:0;top:62%;bottom:0;
+  background:
+    radial-gradient(70% 60% at 50% 0%, rgba(255,178,110,.10), transparent 70%),
+    linear-gradient(180deg,#3a2a20 0%,#2a1e17 34%,#1a1210 72%,#0d0908 100%)}
 .floor::before{
-  content:"";position:absolute;left:0;right:0;top:0;height:2px;
-  background:linear-gradient(90deg, transparent, rgba(232,200,119,.28), transparent);
-  box-shadow:0 4px 14px rgba(0,0,0,.7);
+  content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg, rgba(232,200,119,.05), rgba(232,200,119,.4) 22%, rgba(255,225,160,.55) 50%, rgba(232,200,119,.4) 78%, rgba(232,200,119,.05));
+  box-shadow:0 -2px 12px rgba(255,200,120,.18), 0 6px 18px rgba(0,0,0,.8);
+}
+.baseboard{
+  position:absolute;left:0;right:0;top:60.2%;height:1.9%;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,#2a2244 0%,#1c1732 45%,#100c1e 100%);
+  border-top:1px solid rgba(200,190,255,.12);
+  box-shadow:0 4px 14px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.05);
 }
 .planks{
-  position:absolute;inset:0;opacity:.6;
+  position:absolute;inset:0;opacity:.72;
   background-image:
-    repeating-linear-gradient(90deg, rgba(0,0,0,.5) 0 1px, transparent 1px 5.5cqw),
-    repeating-linear-gradient(180deg, rgba(255,255,255,.03) 0 1px, transparent 1px 2.2cqw);
+    repeating-linear-gradient(90deg, rgba(0,0,0,.55) 0 2px, transparent 2px 5.8cqw),
+    repeating-linear-gradient(90deg, rgba(255,205,140,.05) 0 1px, transparent 1px 2.9cqw),
+    repeating-linear-gradient(180deg, rgba(255,255,255,.035) 0 1px, transparent 1px 2.2cqw);
   -webkit-mask-image:radial-gradient(120% 90% at 50% 0%, #000 30%, rgba(0,0,0,.5) 100%);
   mask-image:radial-gradient(120% 90% at 50% 0%, #000 30%, rgba(0,0,0,.5) 100%);
 }
@@ -226,16 +253,16 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
 /* 융단 */
 .rug{position:absolute;border-radius:50%;box-shadow:0 6px 26px rgba(0,0,0,.5), inset 0 0 0 1px rgba(232,200,119,.16);}
 .rug::after{content:"";position:absolute;inset:9%;border-radius:50%;border:1px solid rgba(232,200,119,.13)}
-.rug-library{left:2%;top:64%;width:31%;height:23%;
+.rug-library{left:2%;top:66%;width:31%;height:27%;
   background:radial-gradient(ellipse at 50% 40%, #244a3e, #16302a 62%, #0e1f1b 100%)}
-.rug-hall{left:34%;top:62%;width:32%;height:26%;
+.rug-hall{left:33%;top:63.5%;width:34%;height:30%;
   background:radial-gradient(ellipse at 50% 40%, #4a2130, #33161f 62%, #1d0d14 100%)}
-.rug-lounge{left:67.5%;top:64%;width:31%;height:23%;
+.rug-lounge{left:67%;top:66%;width:31%;height:27%;
   background:radial-gradient(ellipse at 50% 40%, #4a3520, #322314 62%, #1d140c 100%)}
 
 /* 책장 */
 .shelf{
-  position:absolute;top:41%;width:10.2%;height:19.5%;border-radius:3px;
+  position:absolute;top:42%;width:9.8%;height:20%;border-radius:3px;
   background:linear-gradient(180deg,#2e2016,#1a110c);
   border:2px solid #40301f;
   box-shadow:0 10px 22px rgba(0,0,0,.65), inset 0 0 16px rgba(0,0,0,.85), 0 0 0 1px rgba(0,0,0,.6);
@@ -247,7 +274,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
 .books .gap{flex:0 0 8%}
 
 /* 서재 책상 */
-.desk{position:absolute;left:7%;top:72.5%;width:20%;height:9%;pointer-events:none}
+.desk{position:absolute;left:5.5%;top:64%;width:23%;height:8.4%;pointer-events:none}
 .desk-top{position:absolute;left:0;right:0;top:0;height:46%;border-radius:3px;
   background:linear-gradient(180deg,#4a3220,#2a1a10);box-shadow:0 6px 14px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,220,170,.16)}
 .desk::before,.desk::after{content:"";position:absolute;top:40%;width:4%;height:60%;background:#1b110a;border-radius:2px}
@@ -261,10 +288,12 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
   animation:flicker 1.7s ease-in-out infinite;box-shadow:0 0 22px 10px rgba(255,170,80,.3)}
 
 /* 회의 테이블 */
-.table{position:absolute;left:50%;top:70%;width:31%;height:13%;transform:translateX(-50%);pointer-events:none}
+.table{position:absolute;left:50%;top:70%;width:34%;height:12.5%;transform:translateX(-50%);pointer-events:none}
 .table-top{position:absolute;inset:0;border-radius:50%;
-  background:radial-gradient(ellipse at 50% 28%, #5a3d26, #3a2517 58%, #1e120b 100%);
-  box-shadow:0 10px 26px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,210,150,.14), inset 0 0 30px rgba(0,0,0,.6)}
+  background:radial-gradient(ellipse at 50% 26%, #6a4a2d, #452c1a 55%, #22140c 100%);
+  box-shadow:0 14px 30px rgba(0,0,0,.75), inset 0 0 0 1px rgba(255,215,160,.2), inset 0 0 34px rgba(0,0,0,.6)}
+.table-glow{position:absolute;left:50%;top:44%;width:130%;height:150%;transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse at 50% 50%, rgba(255,180,100,.20), transparent 66%);filter:blur(10px)}
 .table-runner{position:absolute;left:12%;right:12%;top:34%;height:34%;border-radius:50%;
   background:linear-gradient(90deg, transparent, rgba(120,30,50,.55) 12%, rgba(150,40,60,.6) 50%, rgba(120,30,50,.55) 88%, transparent)}
 .table-candles{position:absolute;left:18%;right:18%;top:-24%;height:26%}
@@ -283,7 +312,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
 .chair.c6{left:46%;top:-30%;transform:scaleY(.7);opacity:.55}
 
 /* 화로 (라운지) */
-.brazier{position:absolute;left:83%;top:66%;width:7%;height:14%;transform:translateX(-50%);pointer-events:none}
+.brazier{position:absolute;left:83%;top:63%;width:7.4%;height:14.5%;transform:translateX(-50%);pointer-events:none}
 .bowl{position:absolute;left:0;right:0;bottom:26%;height:26%;border-radius:0 0 50% 50%;
   background:linear-gradient(180deg,#6b5432,#2b2015);box-shadow:0 6px 14px rgba(0,0,0,.7), inset 0 2px 0 rgba(255,200,120,.25)}
 .legs{position:absolute;left:0;right:0;bottom:0;height:28%}
@@ -302,17 +331,16 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
   background:radial-gradient(ellipse at 50% 60%, rgba(255,150,60,.28), transparent 66%);filter:blur(8px)}
 
 /* 안락의자 */
-.armchair{position:absolute;width:9%;height:8%;border-radius:9px 9px 4px 4px;
+.armchair{position:absolute;width:7.6%;height:6.4%;border-radius:9px 9px 4px 4px;
   background:linear-gradient(180deg,#5a2333,#2c1119);border:1px solid rgba(255,180,200,.1);
   box-shadow:0 8px 18px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,200,200,.12);pointer-events:none}
 .armchair::after{content:"";position:absolute;left:6%;right:6%;top:8%;height:52%;border-radius:6px;background:rgba(0,0,0,.22)}
-.armchair.ac1{left:73.5%;top:82%;transform:rotate(-6deg)}
-.armchair.ac2{left:88%;top:81%;transform:rotate(6deg)}
+.armchair.ac1{left:72.5%;top:78.5%;transform:rotate(-6deg)}
+.armchair.ac2{left:89.5%;top:78%;transform:rotate(6deg)}
 
 /* 성문 현관 룬 서클 */
-.foyer-ring{position:absolute;left:50%;top:92%;width:13%;height:8%;transform:translate(-50%,-50%) rotateX(62deg);border-radius:50%;
-  border:1.5px dashed rgba(180,150,255,.5);box-shadow:0 0 24px rgba(150,120,255,.35), inset 0 0 26px rgba(150,120,255,.28);pointer-events:none}
-.foyer-ring i{position:absolute;inset:16%;border-radius:50%;border:1px solid rgba(210,190,255,.35);animation:spin 24s linear infinite}
+.foyer-glow{position:absolute;left:50%;top:97%;width:22%;height:9%;transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse at 50% 50%, rgba(160,130,255,.28), transparent 70%);filter:blur(6px);pointer-events:none}
 
 /* 안개 · 먼지 · 비네트 · 거미줄 */
 .fog{position:absolute;left:-20%;width:70%;height:26%;top:58%;pointer-events:none;
@@ -343,28 +371,32 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
 .map.selecting .zone{box-shadow:inset 0 0 0 1px rgba(255,220,150,.3);animation:zonePulse 2s ease-in-out infinite}
 .map.selecting .zone:hover{background:radial-gradient(ellipse at 50% 62%, rgba(255,220,150,.2), transparent 72%)}
 .zone-label{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;white-space:nowrap;
-  padding:3px 10px;border-radius:99px;font-family:var(--kr);font-size:clamp(9px,1.15cqw,13px);letter-spacing:.14em;
-  color:#efdfb6;background:rgba(10,8,18,.5);border:1px solid rgba(232,200,119,.2);
-  text-shadow:0 1px 4px rgba(0,0,0,.9);backdrop-filter:blur(2px)}
+  padding:4px 13px;border-radius:99px;font-family:var(--kr);font-size:clamp(10px,1.25cqw,14px);letter-spacing:.16em;
+  color:#f3e4bd;background:linear-gradient(180deg, rgba(26,20,42,.82), rgba(12,9,20,.82));
+  border:1px solid rgba(232,200,119,.3);box-shadow:0 4px 14px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,235,190,.12);
+  text-shadow:0 1px 5px rgba(0,0,0,.95)}
 .zone-label small{display:block;font-size:.72em;letter-spacing:.06em;color:rgba(220,200,170,.6);margin-top:1px}
 
 /* ── 피클 캐릭터 ────────────────────────────────────────── */
 .chars{position:absolute;inset:0;z-index:6;pointer-events:none}
-.pickle{position:absolute;left:0;top:0;width:7cqw;pointer-events:auto;cursor:pointer;will-change:transform;
+.pickle{position:absolute;left:0;top:0;width:8cqw;pointer-events:auto;cursor:pointer;will-change:transform;
   transform:translate3d(-100px,-100px,0) translate(-50%,-100%);transition:filter .2s}
-.pickle .shadow{position:absolute;left:50%;bottom:1.6%;width:76%;height:0.9cqw;transform:translateX(-50%);
+.pickle .shadow{position:absolute;left:50%;bottom:0.8%;width:80%;height:1.1cqw;transform:translateX(-50%);
   background:radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.66), transparent 70%);filter:blur(2px)}
-.pickle .body{position:relative;display:grid;place-items:center;width:100%;height:7cqw;line-height:0;
+.pickle .body{position:relative;display:grid;place-items:center;width:100%;height:8cqw;line-height:0;
     animation:floaty 4.2s ease-in-out infinite}
+.pickle .body::before{content:"";position:absolute;inset:-22% -14%;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--pc,#f6c945) 34%, transparent), transparent 68%);
+  opacity:.55}
 .pickle:nth-child(2n) .body{animation-delay:-1.3s}
 .pickle:nth-child(3n) .body{animation-delay:-2.6s}
 .pickle .glyph{
-  font-family:var(--kr);font-weight:800;font-size:7cqw;line-height:.86;letter-spacing:0;
+  font-family:var(--kr);font-weight:800;font-size:8cqw;line-height:.8;letter-spacing:0;
   text-shadow:0 0 18px color-mix(in srgb, currentColor 55%, transparent), 0 2px 0 rgba(0,0,0,.35);
   filter:drop-shadow(0 3px 6px rgba(0,0,0,.55));
 }
-.pickle .eyes{position:absolute;left:50%;top:41%;transform:translate(-50%,-50%);display:flex;gap:.9cqw;pointer-events:none}
-.pickle .eye{position:relative;width:1.05cqw;height:1.25cqw;border-radius:50%;background:#fdfbf4;
+.pickle .eyes{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);display:flex;gap:1.05cqw;pointer-events:none}
+.pickle .eye{position:relative;width:1.25cqw;height:1.5cqw;border-radius:50%;background:#fdfbf4;
   box-shadow:0 0 4px rgba(255,255,255,.5);animation:blink 5.4s infinite}
 .pickle .eye::after{content:"";position:absolute;left:50%;top:52%;width:52%;height:52%;transform:translate(-50%,-50%);
   border-radius:50%;background:#171226}
@@ -577,11 +609,11 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
   .pillwrap{display:none}
 }
 @container (max-width:620px){
-  .pickle{width:8.4cqw}
-  .pickle .body{height:8.4cqw}
-  .pickle .glyph{font-size:8.4cqw}
-  .pickle .eye{width:1.3cqw;height:1.55cqw}
-  .pickle .eyes{gap:1.05cqw}
+  .pickle{width:10cqw}
+  .pickle .body{height:10cqw}
+  .pickle .glyph{font-size:10cqw}
+  .pickle .eye{width:1.55cqw;height:1.85cqw}
+  .pickle .eyes{gap:1.25cqw}
   .pickle .name{display:none}
   .pickle .bubble{max-width:34cqw;font-size:11px}
   .zone-label{font-size:10px;padding:2px 7px}
