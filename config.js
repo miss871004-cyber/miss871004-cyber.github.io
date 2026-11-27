@@ -8,8 +8,8 @@
    2) 저장 경로는 /messages, /agents, /tasks 세 갈래입니다.
    ──────────────────────────────────────────────────────────── */
 window.PICKLE_CONFIG = {
-  /* 예: "https://haunted-office-default-rtdb.firebaseio.com" — 비워 두면 체험 모드 */
-  firebaseDatabaseURL: "",
+  /* 기본 Realtime Database — 비워 두면 체험 모드 */
+  firebaseDatabaseURL: "https://haunted-pickle-office-default-rtdb.firebaseio.com",
 
   /* 실시간 동기화 주기 (ms). REST 폴링이라 1000~2000 사이를 권장 */
   syncIntervalMs: 1500,
