@@ -239,7 +239,7 @@
     }
     try {
       const r = await fetch(url + "/agents.json", { cache: "no-store" });
-      if (!r.ok) throw new Error("HTTP " + r.status + " — 읽기 규칙을 확인해 주세요");
+      if (!r.ok) throw new Error("HTTP " + r.status);
       DB.base = url;
       state.base = url;
       writeJSON(LS.db, url);
@@ -252,7 +252,7 @@
       DB.base = "";
       state.base = "";
       setBadge("demo", "체험 모드 · Firebase 연결 전");
-      setDbStatus("연결 실패: " + (e.message || e) + " — URL과 보안 규칙을 확인해 주세요.", "err");
+      setDbStatus("연결 실패: " + (e.message || e) + " · URL과 보안 규칙(.read/.write)을 확인해 주세요.", "err");
       return false;
     }
   }
